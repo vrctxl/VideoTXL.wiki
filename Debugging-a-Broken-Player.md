@@ -10,11 +10,15 @@ This might be the most common problem.  The core player component in SyncPlayer 
 
 There is a known problem with the VRC SDK where the component "VRC URL Input Field" is missing on import.  This is required by all video players for URL input, including the SDK's own example players.
 
-Look at the node `SyncPlayer/PlayerControls/MainPanel/LowerRow/InputField`.  There should be a component on this object called `VRC URL Input Field`.  It should look like this: [image]
+Look at the node `SyncPlayer/PlayerControls/MainPanel/LowerRow/InputField`.  There should be a component on this object called `VRC URL Input Field`.  It should look like this:
+
+[[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/player_controls_inputfield.png|alt=Input Field Component]]
 
 If instead you see a missing script message, you're missing a component of the VRC SDK.
 
-To fix the SDK, go to your project tab and navigate to `VRCSDK/Plugins`.  Right click `VRCSDK`, and select `Reimport`.  After importing, you can expand out the contents of that object and you should see an entry called `VRCUrlInputField`, near the end. [Image]
+To fix the SDK, go to your project tab and navigate to `VRCSDK/Plugins`.  Right click `VRCSDK`, and select `Reimport`.  After importing, you can expand out the contents of that object and you should see an entry called `VRCUrlInputField`, near the end.
+
+[[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/vrcsdk_urlinputfield.png|alt=VRC SDK Entry]]
 
 Cool, did that fix everything?  **If not, keep reading**.
 
