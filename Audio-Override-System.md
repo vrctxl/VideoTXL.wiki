@@ -32,7 +32,7 @@ Defines a reusable audio profile with the specific settings for avatar voice and
 Allows overriding how a player is perceived in one or more zones, regardless of where they are physically.  This component is particularly useful in supporting setups like mobile microphones.  As a convenience, the component can bind automatically to a TXL **PickupTrigger** to support this.
 
 ## Zone Relationships
-![Zone Diagram](Docs/Images/audiozone1.png)
+[[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone1.png|alt=Zone Diagram]]
 The above image shows a generalized view of players in a world with multiple zones defined.  Focusing on the red local player X, a profile is going to be assigned to every other player in the world affecting how X perceives them.  Most of these assignments will come from the configuration of Zone A, which is where X is currently standing.
 
 The other players in the same zone (purple) will be assigned Zone A's local settings profile.  
@@ -51,7 +51,7 @@ The default settings profile should be specified, and this is what is applied wh
 ## Example: Simple Stage
 Let's examine a simple setup: a single zone that defines a stage.  Any player standing on the stage should broadcast their voice to all players in the world.  The audience should continue to be able to talk among themselves normally, and performers on the stage should hear everyone else normally (including other performers on the stage).
 
-![Zone Diagram](Docs/Images/audiozone2.png)
+[[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone2.png|alt=Zone Diagram]]
 
 The above diagram shows the two points of view being considered.
 
@@ -66,14 +66,19 @@ Profile assignments for **Zone A** end up being:
 * No linked zones configured
 * Default Settings: Enabled, Default
 
+[[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone_stage_stagezone.png|alt=Stage Zone Config]]
+
 Profile assignments for **Default Zone** end up being:
 * Local Settings: Not enabled
 * Linked Zones:
   * Zone A Settings: Broadcast
 * Default Settings: Default
 
-[Image]
-[Image]
+[[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone_stage_defaultzone.png|alt=Default Zone Config]]
+
+The manager has a single linked zone.
+
+[[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone_stage_manager.png|alt=Manager Config]]
 
 ## Example: Simple Microphone
 What about a player being able to carry a microphone around the world to broadcast their voice?  In this case, there are no logical zones to define at all.
@@ -83,6 +88,12 @@ It's possible to setup the system with only the **Default Zone**, and then utili
 The default zone would be configured with no linked zones and just the default profile to use.  A separate AudioPlayerOverrideList object would contain the default zone in its list of zones, with the broadcast profile associated.
 
 Now any player that gets added to the override list will broadcast to the world.  This can be done programmatically using the API, but for convenience a PickupTrigger can be assigned to the list to automate adding/removing the player holding a specific object.  The PickupTrigger component itself can be configured to utilize trigger hold or reference an ACL.
+
+[[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone_mic_defaultzone.png|alt=Default Zone and Manager Config]]
+
+(Note the manager and default zone are specified on the same object in this example)
+
+[[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone_mic_override.png|alt=Override Config]]
 
 ## API
 ### AudioOverrideSettings
