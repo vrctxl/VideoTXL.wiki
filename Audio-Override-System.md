@@ -134,3 +134,23 @@ Now any player that gets added to the override list will broadcast to the world.
 
 `_GetPlayerOverride (VRCPlayerApi player)`
 > Gets the associated AudioOverrideSettings profile object is an override has been set for the given player.
+
+### AudioOverrideManager
+`_RebuildLocal ()`
+> Updates/applies voice and audio settings to all players in the world, from the local player's point of view.
+
+`_FindActiveZone (VRCPlayerApi player)`
+> Gets the AudioOverrideZone object that the player is active in, or null if they aren't in any.  If player is in multiple zones, only the first is returned.
+
+### AudioOverrideList
+`_Pickup ()`
+> A convenience method that binds the local player, causing their override to be registered with the list's associated zones.  Used by PickupTrigger automatically.
+
+`_Drop ()`
+> The analogue to _Pickup, and causes the local player to be removed from any associated zone overrides.
+
+`_AddPlayer (VRCPlayerApi player)`
+> Registers an override for the given player in all of the list's associated zones.
+
+`_RemovePlayer (VRCPlayerApi player)`
+> Removes the override for the given player from all of the list's associated zones.
