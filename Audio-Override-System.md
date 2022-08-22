@@ -32,7 +32,7 @@ Defines a reusable audio profile with the specific settings for avatar voice and
 Allows overriding how a player is perceived in one or more zones, regardless of where they are physically.  This component is particularly useful in supporting setups like mobile microphones.  As a convenience, the component can bind automatically to a TXL **PickupTrigger** to support this.
 
 ## Zone Relationships
-[Image]
+![Zone Diagram](Docs/Images/audiozone1.png)
 The above image shows a generalized view of players in a world with multiple zones defined.  Focusing on the red local player X, a profile is going to be assigned to every other player in the world affecting how X perceives them.  Most of these assignments will come from the configuration of Zone A, which is where X is currently standing.
 
 The other players in the same zone (purple) will be assigned Zone A's local settings profile.  
@@ -51,7 +51,7 @@ The default settings profile should be specified, and this is what is applied wh
 ## Example: Simple Stage
 Let's examine a simple setup: a single zone that defines a stage.  Any player standing on the stage should broadcast their voice to all players in the world.  The audience should continue to be able to talk among themselves normally, and performers on the stage should hear everyone else normally (including other performers on the stage).
 
-[Image]
+![Zone Diagram](Docs/Images/audiozone2.png)
 
 The above diagram shows the two points of view being considered.
 
