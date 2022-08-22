@@ -50,7 +50,7 @@ The default zone is a special use of the zone component, and it should be config
 The default settings profile should be specified, and this is what is applied when no other rules match at all.  This should commonly be the default profile, but other settings can be useful in some cases like the mute profile.
 
 ## Example: Simple Stage
-Let's examine a simple setup: a single zone that defines a stage.  Any player standing on the stage should broadcast their voice to all players in the world.  The audience should continue to be able to talk among themselves normally, and performers on the stage should hear everyone else normally (including other performers on the stage).
+Let's examine a simple setup: a single zone that defines a stage.  Any player standing on the stage should broadcast their voice to all players in the world that are not on the stage.  The audience should continue to be able to talk among themselves normally, and performers on the stage should hear everyone else normally (including other performers on the stage).
 
 [[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone2.png|alt=Zone Diagram]]
 
@@ -58,11 +58,11 @@ The above diagram shows the two points of view being considered.
 
 For stage performers, other players in the zone (purple) should be assigned the default profile.  And anyone else in the world should also be assigned the default profile.  This meets the requirement that performers should hear anyone normally.
 
-For audience members, players in Zone A (blue) should be assigned the broadcast profile, so they can hear them loudly no matter how far away they are.  Anyone else in the world should be assigned the default profile.
+For audience members, players in Zone A (blue) should be assigned the broadcast profile, so they can be heard loudly no matter how far away they are.  Anyone else in the world should be assigned the default profile.
 
-This configuration requires two zones: Zone A and Default Zone.
+This configuration requires two zones: Stage Zone (Zone A in the diagram) and Default Zone.
 
-Profile assignments for **Zone A** end up being:
+Profile assignments for **Stage Zone** end up being:
 * Local Settings: Enabled, Default
 * No linked zones configured
 * Default Settings: Enabled, Default
@@ -72,7 +72,7 @@ Profile assignments for **Zone A** end up being:
 Profile assignments for **Default Zone** end up being:
 * Local Settings: Not enabled
 * Linked Zones:
-  * Zone A Settings: Broadcast
+  * Stage Zone Settings: Broadcast
 * Default Settings: Default
 
 [[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone_stage_defaultzone.png|alt=Default Zone Config]]
