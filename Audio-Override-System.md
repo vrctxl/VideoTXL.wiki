@@ -33,6 +33,7 @@ Allows overriding how a player is perceived in one or more zones, regardless of 
 
 ## Zone Relationships
 [[https://github.com/jaquadro/VideoTXL/blob/main/Docs/Images/audiozone1.png|alt=Zone Diagram]]
+
 The above image shows a generalized view of players in a world with multiple zones defined.  Focusing on the red local player X, a profile is going to be assigned to every other player in the world affecting how X perceives them.  Most of these assignments will come from the configuration of Zone A, which is where X is currently standing.
 
 The other players in the same zone (purple) will be assigned Zone A's local settings profile.  
