@@ -50,6 +50,7 @@ Whitelist Sources:
 A list of other user source objects, which could include other static whitelists, remote whitelists, or dynamic whitelists.
 
 **What's the difference between "Allow Everyone" and "Enforce"?**
+
 The "Allow Everyone" option can still be overridden by access handlers (see further down).  When "Enforce" is disabled, no checks, including access handlers, are run at all.  The check will always pass.
 
 # User Sources (Whitelists)
