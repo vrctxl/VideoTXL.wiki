@@ -33,15 +33,15 @@ Access options:
 * Allow Instance Owner
 * Allow Master
 * Restrict Master if Owner Present
-* * Only allows master to have access if the instance owner is not present in the world.
+  * Only allows master to have access if the instance owner is not present in the world.
 * Allow Whitelist
-* * Enables checking the built-in whitelist or any added whitelist sources.
+  * Enables checking the built-in whitelist or any added whitelist sources.
 * Allow Everyone
-* * Usually for testing, allows all players to have access without needing to change the rest of the configuration.
+  * Usually for testing, allows all players to have access without needing to change the rest of the configuration.
 
 Other options:
 * Enforce
-* * When disabled, all access checks pass
+  * When disabled, all access checks pass
 
 Whitelist:
 An internal whitelist containing a list of VRChat display names.
@@ -124,9 +124,9 @@ Your access handler needs to call the `_RegisterAccessHandler` method on access 
 
 To use the access control system in your own code, add a reference to the main access control object.  The main API mthods of interest are:
 * `_LocalHasAccess()`: Checks if the local player has access according to the configuration
-* `_HasAccess(VRCPlayerAPI player): Checks if the given player has access
+* `_HasAccess(VRCPlayerAPI player)`: Checks if the given player has access
 * `_Enforce(bool state)`: Whether the ACL should be enforced
-* `_AddUserSource(AccesssControlUserSource source): Adds a new whitelist source to the access control configuraiton
+* `_AddUserSource(AccesssControlUserSource source)`: Adds a new whitelist source to the access control configuration
 
 Additionally, if you're using more than static lists, it will be important to register a validation handler.
 
