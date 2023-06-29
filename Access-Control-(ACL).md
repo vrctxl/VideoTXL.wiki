@@ -73,9 +73,12 @@ The object is setup to be able to parse multiple formats of display names.  Ther
 
 ### Newline
 The remote text file should be a list of VRChat display names separated by a single newline.  For exmampe:
-```username1
+
+```
+username1
 username2
-username3```
+username3
+```
 
 JSON parsing will be supported soon.
 
@@ -126,6 +129,9 @@ To use the access control system in your own code, add a reference to the main a
 * `_AddUserSource(AccesssControlUserSource source): Adds a new whitelist source to the access control configuraiton
 
 Additionally, if you're using more than static lists, it will be important to register a validation handler.
-```acl._Register(AccessControl.EVENT_VALIDATE, this, nameof(_MyValidateHandler))```
+
+```
+acl._Register(AccessControl.EVENT_VALIDATE, this, nameof(_MyValidateHandler))
+```
 
 This will cause your `_MyValidateHandler` method to be called whenever access state might have changed, allowing you to re-check access if necessary.
